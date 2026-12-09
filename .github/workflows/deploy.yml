@@ -57,7 +57,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NODE_VERSION: "24"
+  NODE_VERSION: "26"
   APP_PATH: "/opt/komascript"
   APP_USER: "komascript"
   APP_PORT: "3100"

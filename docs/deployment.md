@@ -13,8 +13,8 @@ sudo useradd -r -m -s /usr/sbin/nologin komascript
 sudo mkdir -p /opt/komascript
 sudo chown komascript:komascript /opt/komascript
 
-# Node 24 (via NodeSource)
-curl -fsSL https://deb.nodesource.com/setup_24.x | sudo bash -
+# Node 26 (via NodeSource)
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo bash -
 sudo apt install nodejs
 
 # pnpm global (optional: der Deploy liefert node_modules fertig mit,
