@@ -29,7 +29,11 @@ overrides:
   # GHSA-587h-7wmj-h5pm (high), GHSA-698v-4r3x-3vcv und GHSA-r825-w8mm-5pxw
   # (medium): betroffen bis 8.1.5, gepatcht in 8.1.6. Pin deshalb auf die
   # neueste 8.x angehoben, weiter exakt und innerhalb von Major 8.
-  vite: 8.3.5
+  #
+  # GHSA-p4f5-76q4-ffq7 (critical): a dev server exposed to the network allows
+  # remote code execution. Affected: >= 8.3.0, < 8.3.7, patched in 8.3.7. This
+  # is a range now: an exact pin keeps Dependabot from ever raising vite.
+  vite: '>=8.3.7 <9'
 
   # CVE: XSS via Unescaped </style> in CSS Stringify Output (< 8.5.0) sowie ein
   # weiteres Advisory, das erst in 8.5.18 gepatcht ist.
@@ -56,6 +60,11 @@ overrides:
   # Scoped + gebounded, damit der 3.x-Consumer (gray-matter, verlangt ^3.13.1)
   # nicht auf die inkompatible 4.x/5.x-API springt und der 4.x-Consumer
   # (@eslint/eslintrc, verlangt ^4.1.0) innerhalb 4.x bleibt.
+  #
+  # GHSA-2xrw-5p2q-h55j (high): uncontrolled resource consumption. Affected on
+  # 3.x: >= 3.0.0, < 3.15.3, patched in 3.15.3. There is no 4.x in the tree
+  # any more, so only the 3.x branch needs a lower bound.
+  js-yaml@3: '>=3.15.3 <4'
 
   # CVE-2026-33327/33328/35590/35591: sharp erbt Schwachstellen aus libvips,
   # gepatcht in sharp 0.35.0. Next 16.2.x fordert nominell ^0.34.5, deshalb der
